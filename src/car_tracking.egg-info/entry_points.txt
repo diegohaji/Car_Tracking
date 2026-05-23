@@ -1,0 +1,2 @@
+[console_scripts]
+car-tracking = car_tracking.cli:main

@@ -1,0 +1,13 @@
+pyproject.toml
+src/car_tracking/__init__.py
+src/car_tracking.egg-info/PKG-INFO
+src/car_tracking.egg-info/SOURCES.txt
+src/car_tracking.egg-info/dependency_links.txt
+src/car_tracking.egg-info/entry_points.txt
+src/car_tracking.egg-info/requires.txt
+src/car_tracking.egg-info/top_level.txt
+src/car_tracking/analysis/__init__.py
+src/car_tracking/pipeline/__init__.py
+src/car_tracking/segmentation/__init__.py
+src/car_tracking/tracking/__init__.py
+src/car_tracking/utils/__init__.py

@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: car-tracking
+Version: 0.1.0
+Summary: Vehicle tracking with segmentation — traffic flow analysis
+Requires-Python: >=3.10
+Requires-Dist: torch>=2.0.0
+Requires-Dist: opencv-python>=4.8.0
+Requires-Dist: segmentation-models-pytorch>=0.3.0
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: tqdm>=4.65.0
