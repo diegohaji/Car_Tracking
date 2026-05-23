@@ -1,0 +1,12 @@
+{
+  "video": "test1.mp4",
+  "timestamp": "2026-05-23T12:32:35.165894",
+  "total_frames": 589,
+  "processed_frames": 589,
+  "fps": 35.53,
+  "avg_inference_ms": 28.15,
+  "avg_vehicle_count": 1.7,
+  "max_vehicle_count": 15,
+  "video_duration_s": 9.82,
+  "output_path": "data\\outputs\\test1_processed.mp4"
+}

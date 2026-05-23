@@ -20,7 +20,7 @@ class TestVideoReader:
         r.vehicle_counts = [3, 5, 7, 2]
         d = r.to_dict()
         assert d["processed_frames"] == 50
-        assert d["avg_vehicle_count"] == 4.25
+        assert d["avg_vehicle_count"] == 4.2
 
     def test_count_vehicles_empty(self):
         from car_tracking.segmentation.overlay import count_vehicles

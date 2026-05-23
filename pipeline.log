@@ -1,0 +1,11 @@
+12:32:34 | INFO     | Starting pipeline — video: .\test1.mp4, skip: 1
+12:32:34 | INFO     | Opened test1.mp4: 589 frames @ 60.00 FPS
+12:32:34 | INFO     | Loading segmentation model...
+12:32:35 | INFO     | Model loaded: FPN+resnet50 on cuda
+12:32:35 | INFO     | VideoReader released
+12:32:35 | INFO     | Opened test1.mp4: 589 frames @ 60.00 FPS
+12:32:35 | INFO     | VideoWriter opened: data\outputs\test1_processed.mp4
+12:33:21 | INFO     | VideoReader released
+12:33:21 | INFO     | VideoWriter saved: data\outputs\test1_processed.mp4
+12:33:21 | INFO     | Report saved: data\outputs\test1_report.json
+12:33:21 | INFO     | Pipeline complete — 589 frames, avg 28.1ms/frame
