@@ -2,10 +2,14 @@ import argparse
 import sys
 import cv2
 from pathlib import Path
+from tqdm import tqdm
 from .utils.config import load_config
 from .utils.logging import setup_logging
 from .pipeline.video import VideoReader
 from .pipeline.display import show_frame
+from .segmentation.model import SegmentationModel
+from .segmentation.overlay import apply_mask_overlay, count_vehicles, draw_counter
+import time
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -64,18 +68,39 @@ def main():
     )
 
     reader = VideoReader(config)
+
+    logger.info("Loading segmentation model...")
+    model = SegmentationModel(
+        encoder="resnet50",
+        input_size=config.model.input_size,
+        device=config.model.device,
+    )
+
+    pbar = tqdm(total=reader.total_frames, desc="Processing", unit="frame")
     frame_count = 0
+
     for frame_idx, frame in reader.read():
         if frame is None:
             break
         frame_count += 1
-        result = show_frame("Car Tracking", frame)
+
+        mask = model.predict(frame)
+        overlaid = apply_mask_overlay(frame, mask)
+        vehicle_count = count_vehicles(mask)
+        display_frame = draw_counter(overlaid, vehicle_count)
+
+        result = show_frame("Car Tracking", display_frame)
         if result == "quit":
             break
 
+        pbar.update(config.video.skip)
+
+    pbar.close()
     reader.release()
     cv2.destroyAllWindows()
-    logger.info(f"Pipeline complete — displayed {frame_count} frames")
+    logger.info(
+        f"Pipeline complete — processed {frame_count} frames"
+    )
 
 
 if __name__ == "__main__":
