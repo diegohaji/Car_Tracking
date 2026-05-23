@@ -2,7 +2,7 @@
 id: 02
 phase: 1
 title: Segmentation Inference — FPN Model + Mask Overlay
-wave: 1
+wave: 2
 depends_on: [01]
 autonomous: true
 requirements: [REQ-03]

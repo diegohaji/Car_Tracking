@@ -2,7 +2,7 @@
 id: 03
 phase: 1
 title: Output Production — Video Writer + JSON Report
-wave: 2
+wave: 3
 depends_on: [02]
 autonomous: true
 requirements: [REQ-03, REQ-05]
