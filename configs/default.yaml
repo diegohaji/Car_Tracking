@@ -1,0 +1,16 @@
+video:
+  path: ""
+  skip: 1
+  resize: null
+model:
+  path: ""
+  device: auto
+  input_size: 512
+  classes:
+    - car
+output:
+  dir: data/outputs
+  format: mp4
+  log: true
+pipeline:
+  on_error: abort
